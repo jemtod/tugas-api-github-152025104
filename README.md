@@ -4,7 +4,7 @@ Program Python sederhana untuk mengambil data profil dan repositori publik dari 
 
 ## Identitas
 
-- Nama: `[Isi nama lengkap Anda]`
+- Nama: `Azzam Badiuzzaman`
 - NIM: `152025104`
 
 ## Persiapan
@@ -39,16 +39,46 @@ pip install -r requirements.txt
 python main.py
 ```
 
-Masukkan username GitHub saat diminta. Program menampilkan informasi profil dan maksimal lima repositori publik pertama.
+Masukkan username GitHub saat diminta. Program menampilkan login, nama, jumlah repo publik, followers, following, tanggal pembuatan akun, dan maksimal lima repo publik pertama beserta bahasanya.
+
+Program memakai endpoint `https://api.github.com/users/<username>` untuk profil dan `/repos` untuk daftar repo. Setiap permintaan memiliki timeout 10 detik. Jika username tidak ditemukan atau permintaan gagal, program menampilkan pesan dan berhenti dengan aman.
 
 ## Screenshot
 
-Screenshot hasil program akan disimpan di `screenshots/hasil-program.png`.
+Contoh hasil program setelah dijalankan dengan username `octocat`:
+
+![Hasil GitHub Profile Viewer](screenshots/hasil-program.png)
+
+Teks output yang sama tersedia di `screenshots/hasil-program.txt`.
 
 ## Riwayat commit
 
-Jalankan perintah berikut untuk melihat riwayat commit:
+Berikut hasil `git log --oneline` setelah empat commit implementasi awal:
+
+```text
+f6d9a94 feat: list public repositories
+aadb240 feat: display GitHub profile details
+68db103 feat: fetch GitHub profile
+926e608 chore: initialize project files
+```
+
+Untuk melihat riwayat terbaru, jalankan:
 
 ```bash
 git log --oneline
+```
+
+## Mengirim perubahan ke GitHub
+
+Jika branch `main` di remote sudah memiliki perubahan terbaru, tarik dahulu sebelum push:
+
+```bash
+git pull --rebase origin main
+git push origin main
+```
+
+Untuk push pertama ke repo yang masih kosong:
+
+```bash
+git push -u origin main
 ```

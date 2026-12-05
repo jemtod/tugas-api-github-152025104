@@ -1,0 +1,15 @@
+Masukkan username GitHub: 
+=== Profil GitHub ===
+Username: octocat
+Nama: The Octocat
+Repositori publik: 8
+Followers: 25522
+Following: 9
+Bergabung sejak: 2011-01-25T18:44:36Z
+
+=== Lima Repo Publik Pertama ===
+1. boysenberry-repo-1 | Bahasa: Tidak tercantum
+2. git-consortium | Bahasa: Tidak tercantum
+3. hello-worId | Bahasa: Tidak tercantum
+4. Hello-World | Bahasa: Tidak tercantum
+5. linguist | Bahasa: Ruby
