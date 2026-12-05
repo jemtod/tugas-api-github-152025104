@@ -25,3 +25,37 @@ def ambil_user(username):
         return None
 
     return data if isinstance(data, dict) else None
+
+
+def tampilkan_profil(data):
+    """Tampilkan informasi utama dari data profil GitHub."""
+    print("\n=== Profil GitHub ===")
+    fields = (
+        ("login", "Username"),
+        ("name", "Nama"),
+        ("public_repos", "Repositori publik"),
+        ("followers", "Followers"),
+        ("following", "Following"),
+        ("created_at", "Bergabung sejak"),
+    )
+
+    for key, label in fields:
+        value = data.get(key)
+        if value is None or value == "":
+            value = "Tidak tersedia"
+        print(f"{label}: {value}")
+
+
+def main():
+    username = input("Masukkan username GitHub: ").strip()
+    profil = ambil_user(username)
+
+    if profil is None:
+        print("Profil tidak ditemukan atau GitHub API tidak dapat diakses.")
+        return
+
+    tampilkan_profil(profil)
+
+
+if __name__ == "__main__":
+    main()
