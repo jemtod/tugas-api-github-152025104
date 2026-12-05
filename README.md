@@ -51,34 +51,3 @@ Contoh hasil program setelah dijalankan dengan username `octocat`:
 
 Teks output yang sama tersedia di `screenshots/hasil-program.txt`.
 
-## Riwayat commit
-
-Berikut hasil `git log --oneline` setelah empat commit implementasi awal:
-
-```text
-f6d9a94 feat: list public repositories
-aadb240 feat: display GitHub profile details
-68db103 feat: fetch GitHub profile
-926e608 chore: initialize project files
-```
-
-Untuk melihat riwayat terbaru, jalankan:
-
-```bash
-git log --oneline
-```
-
-## Mengirim perubahan ke GitHub
-
-Jika branch `main` di remote sudah memiliki perubahan terbaru, tarik dahulu sebelum push:
-
-```bash
-git pull --rebase origin main
-git push origin main
-```
-
-Untuk push pertama ke repo yang masih kosong:
-
-```bash
-git push -u origin main
-```
