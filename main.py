@@ -27,6 +27,25 @@ def ambil_user(username):
     return data if isinstance(data, dict) else None
 
 
+def ambil_repo(username):
+    """Ambil daftar repo publik pengguna; kembalikan None jika gagal."""
+    username = username.strip()
+    if not username:
+        return None
+
+    url = f"{API_BASE_URL}/users/{quote(username, safe='')}/repos"
+    try:
+        response = requests.get(url, timeout=10)
+        if response.status_code != 200:
+            return None
+
+        repos = response.json()
+    except (requests.RequestException, ValueError):
+        return None
+
+    return repos if isinstance(repos, list) else None
+
+
 def tampilkan_profil(data):
     """Tampilkan informasi utama dari data profil GitHub."""
     print("\n=== Profil GitHub ===")
@@ -46,6 +65,19 @@ def tampilkan_profil(data):
         print(f"{label}: {value}")
 
 
+def tampilkan_repo(repos):
+    """Tampilkan maksimal lima repo publik pertama."""
+    print("\n=== Lima Repo Publik Pertama ===")
+    if not repos:
+        print("Pengguna ini belum memiliki repo publik.")
+        return
+
+    for index, repo in enumerate(repos[:5], start=1):
+        nama = repo.get("name") or "Tanpa nama"
+        bahasa = repo.get("language") or "Tidak tercantum"
+        print(f"{index}. {nama} | Bahasa: {bahasa}")
+
+
 def main():
     username = input("Masukkan username GitHub: ").strip()
     profil = ambil_user(username)
@@ -55,6 +87,13 @@ def main():
         return
 
     tampilkan_profil(profil)
+
+    repos = ambil_repo(username)
+    if repos is None:
+        print("\nDaftar repositori tidak dapat diambil saat ini.")
+        return
+
+    tampilkan_repo(repos)
 
 
 if __name__ == "__main__":
